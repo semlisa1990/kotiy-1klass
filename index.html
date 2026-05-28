@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волшебные Коты - Магазин сладостей</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0fdfb;
+    --white: #ffffff;
+    --teal: #0d9488;
+    --teal2: #14b8a6;
+    --teal-light: #ccfbf1;
+    --teal-dark: #0f766e;
+    --pink: #f472b6;
+    --pink2: #ec4899;
+    --yellow: #fbbf24;
+    --purple: #a78bfa;
+    --text: #134e4a;
+    --muted: #5eead4;
+    --muted2: #6b7280;
+    --border: rgba(13,148,136,0.15);
+    --surface: #f0fdfb;
+    --surface2: #e6fffa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; font-weight: 400; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(240,253,251,0.96); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 56px; height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+  .logo-cat {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, #f472b6, #a78bfa, #14b8a6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+
+  .nav-logo-text { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; color: var(--teal-dark); }
+  .nav-logo-text span { color: var(--pink2); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--muted2); text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta { background: var(--teal) !important; color: white !important; padding: 10px 22px; border-radius: 20px; font-weight: 700 !important; }
+  .nav-cta:hover { background: var(--teal-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding: 68px 56px 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 60px;
+    background: linear-gradient(135deg, #f0fdfb 0%, #fdf4ff 50%, #fff7ed 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '🌈';
+    position: absolute; font-size: 300px; opacity: 0.03;
+    top: 50%; right: -5%; transform: translateY(-50%);
+  }
+
+  .hero-bubbles { position: absolute; inset: 0; pointer-events: none; }
+  .bubble { position: absolute; border-radius: 50%; opacity: 0.15; }
+  .bubble1 { width: 200px; height: 200px; background: var(--teal2); top: 10%; left: -5%; }
+  .bubble2 { width: 150px; height: 150px; background: var(--pink); top: 60%; right: 5%; }
+  .bubble3 { width: 100px; height: 100px; background: var(--yellow); bottom: 10%; left: 30%; }
+
+  .hero-content { padding: 60px 0; position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light); border: 1px solid rgba(13,148,136,0.2);
+    color: var(--teal-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 20px; margin-bottom: 24px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: clamp(42px, 5.5vw, 72px); line-height: 1.05;
+    color: var(--teal-dark); margin-bottom: 8px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 .magic { background: linear-gradient(135deg, var(--teal), var(--purple), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-sub { font-size: 18px; color: var(--pink2); font-weight: 700; margin-bottom: 20px; animation: fadeUp 0.7s 0.15s ease both; }
+
+  .hero-desc { font-size: 16px; color: var(--muted2); line-height: 1.75; max-width: 440px; margin-bottom: 36px; animation: fadeUp 0.7s 0.2s ease both; }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+
+  .btn-primary { background: var(--teal); color: white; text-decoration: none; padding: 14px 32px; border-radius: 20px; font-size: 14px; font-weight: 700; transition: all 0.3s; box-shadow: 0 4px 20px rgba(13,148,136,0.3); }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,148,136,0.4); }
+
+  .btn-secondary { background: white; color: var(--teal); text-decoration: none; padding: 14px 32px; border-radius: 20px; font-size: 14px; font-weight: 700; border: 2px solid var(--teal); transition: all 0.3s; }
+  .btn-secondary:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+  .hero-visual { position: relative; z-index: 2; }
+
+  .hero-cat-card {
+    background: white; border-radius: 28px; padding: 40px;
+    box-shadow: 0 20px 60px rgba(13,148,136,0.12);
+    text-align: center; position: relative;
+  }
+
+  .hero-cat { font-size: 100px; line-height: 1; margin-bottom: 16px; display: block; }
+
+  .hero-cat-name { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 900; color: var(--teal-dark); margin-bottom: 8px; }
+  .hero-cat-desc { font-size: 14px; color: var(--muted2); }
+
+  .floating-badge {
+    position: absolute; background: white; border-radius: 16px; padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .fb1 { top: -16px; right: -16px; }
+  .fb2 { bottom: -16px; left: -16px; }
+  .fb-icon { font-size: 24px; }
+  .fb-top { font-size: 13px; font-weight: 700; color: var(--text); }
+  .fb-bot { font-size: 11px; color: var(--muted2); }
+
+  /* PROMO STRIP */
+  .promo-strip { background: var(--teal); padding: 16px 56px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .ps-item { display: flex; align-items: center; gap: 10px; color: white; font-size: 13px; font-weight: 700; }
+  .ps-item span:first-child { font-size: 18px; }
+
+  /* SECTIONS */
+  section { padding: 100px 56px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+  .section-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(30px, 3.5vw, 48px); color: var(--teal-dark); line-height: 1.1; margin-bottom: 14px; }
+  .section-title .pop { color: var(--pink2); }
+  .section-desc { font-size: 15px; color: var(--muted2); line-height: 1.75; max-width: 540px; }
+
+  /* CATALOG */
+  .catalog-section { background: white; }
+
+  .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+
+  .candy-card {
+    background: var(--bg); border: 2px solid transparent;
+    border-radius: 20px; overflow: hidden; transition: all 0.3s;
+    position: relative;
+  }
+  .candy-card:hover { border-color: var(--teal2); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(13,148,136,0.12); }
+
+  .candy-img { height: 160px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 52px; }
+  .candy-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .candy-img img.pixel-art { width: 100px; height: 100px; image-rendering: pixelated; }
+  .candy-img.bg1 { background: linear-gradient(135deg, #fdf4ff, #fce7f3); }
+  .candy-img.bg2 { background: linear-gradient(135deg, #fff7ed, #fef3c7); }
+  .candy-img.bg3 { background: linear-gradient(135deg, #f0fdfb, #ecfdf5); }
+  .candy-img.bg4 { background: linear-gradient(135deg, #faf5ff, #ede9fe); }
+  .candy-img.bg5 { background: linear-gradient(135deg, #fff1f2, #ffe4e6); }
+
+  .candy-top-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--pink2); color: white; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 10px;
+  }
+
+  .candy-body { padding: 18px; }
+  .candy-name { font-size: 16px; font-weight: 800; color: var(--teal-dark); margin-bottom: 5px; }
+  .candy-desc { font-size: 12px; color: var(--muted2); line-height: 1.55; margin-bottom: 14px; }
+  .candy-footer { display: flex; justify-content: space-between; align-items: center; }
+  .candy-price { font-size: 22px; font-weight: 900; color: var(--teal); }
+  .candy-price span { font-size: 13px; font-weight: 600; }
+  .candy-btn { background: var(--teal-light); color: var(--teal-dark); border: none; padding: 7px 14px; border-radius: 12px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+  .candy-btn:hover { background: var(--teal); color: white; }
+
+  /* GIFT SETS */
+  .gifts-section { background: var(--surface2); }
+  .gifts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 52px; }
+
+  .gift-card {
+    background: white; border: 2px solid var(--border); border-radius: 24px; padding: 32px;
+    display: flex; gap: 24px; align-items: center; transition: all 0.3s;
+  }
+  .gift-card:hover { border-color: var(--teal2); box-shadow: 0 12px 40px rgba(13,148,136,0.1); transform: translateY(-3px); }
+  .gift-icon { font-size: 56px; flex-shrink: 0; }
+  .gift-name { font-size: 18px; font-weight: 800; color: var(--teal-dark); margin-bottom: 6px; }
+  .gift-desc { font-size: 13px; color: var(--muted2); line-height: 1.6; margin-bottom: 14px; }
+  .gift-price { font-size: 26px; font-weight: 900; color: var(--teal); }
+  .gift-price span { font-size: 14px; }
+
+  /* PROMOS */
+  .promos-section { background: var(--teal-dark); }
+  .promos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+
+  .promo-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 32px 28px; text-align: center; transition: all 0.3s;
+  }
+  .promo-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .promo-icon { font-size: 44px; margin-bottom: 16px; display: block; }
+  .promo-title { font-size: 18px; font-weight: 800; color: white; margin-bottom: 10px; }
+  .promo-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .promo-highlight { color: var(--yellow); font-weight: 700; font-size: 15px; margin-top: 12px; display: block; }
+
+  /* ABOUT */
+  .about-section { background: white; }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+  .about-visual { display: flex; flex-direction: column; gap: 20px; }
+
+  .about-cat-big {
+    background: linear-gradient(135deg, #f0fdfb, #fdf4ff);
+    border-radius: 24px; padding: 18px; text-align: center; border: 2px solid var(--border);
+  }
+  .about-cat-big img {
+    width: 100%; height: auto; object-fit: contain; object-position: center;
+    display: block; border-radius: 18px; margin-bottom: 14px;
+  }
+  .about-cat-big p { font-size: 15px; font-weight: 700; color: var(--muted2); }
+
+  .about-story p { font-size: 15px; color: var(--muted2); line-height: 1.8; margin-bottom: 14px; }
+
+  .about-quote { border-left: 4px solid var(--teal2); padding-left: 20px; margin: 24px 0; }
+  .about-quote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--teal-dark); margin: 0; }
+
+  .team-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+
+  .team-card {
+    background: var(--bg); border: 2px solid var(--border); border-radius: 16px;
+    padding: 20px 24px; display: flex; align-items: center; gap: 16px; transition: all 0.3s;
+  }
+  .team-card:hover { border-color: var(--teal2); }
+  .team-name { font-size: 16px; font-weight: 800; color: var(--teal-dark); margin-bottom: 3px; }
+  .team-role { font-size: 11px; color: var(--teal); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .team-desc { font-size: 12px; color: var(--muted2); line-height: 1.5; }
+
+  /* CONTACTS */
+  .contacts-section { background: var(--bg); }
+  .contacts-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+
+  .contact-card { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 36px; }
+  .contact-card h3 { font-size: 22px; font-weight: 800; color: var(--teal-dark); margin-bottom: 24px; }
+  .contact-row { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+  .contact-icon { width: 44px; height: 44px; background: var(--teal-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .contact-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
+  .contact-val { font-size: 15px; font-weight: 600; color: var(--teal-dark); }
+
+  .hours-card { background: var(--teal); border-radius: 20px; padding: 36px; color: white; }
+  .hours-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 24px; }
+  .hours-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14px; }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: rgba(255,255,255,0.7); }
+  .hours-time { font-weight: 700; }
+  .hours-special { color: var(--yellow); font-weight: 700; }
+
+  /* FOOTER */
+  footer { background: var(--teal-dark); color: white; padding: 40px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-size: 20px; font-weight: 900; }
+  .footer-logo span { color: var(--pink); }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .catalog-grid { grid-template-columns: 1fr 1fr; }
+    .gifts-grid, .promos-grid, .about-inner, .contacts-inner { grid-template-columns: 1fr; gap: 32px; }
+    .promo-strip { padding: 16px 24px; gap: 20px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-cat">🐱</div>
+    <div class="nav-logo-text">Волшебные <span>Коты</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#gifts">Наборы</a></li>
+    <li><a href="#promos">Акции</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#contacts" class="nav-cta">Написать нам 🐱</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bubbles">
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">🐱 Магазин сладостей · Батуми · 2026</div>
+    <h1>Волшебные<br><span class="magic">Коты</span></h1>
+    <div class="hero-sub">🌈 Сладко. Красиво. Магично.</div>
+    <p class="hero-desc">Магазин сладостей, где каждая конфетка  маленькое волшебство. Яркие вкусы, красивые упаковки и атмосфера уюта - все для тех, кто любит сладкое и прекрасное.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-primary">🍬 Смотреть каталог</a>
+      <a href="#gifts" class="btn-secondary">🎁 Подарочные наборы</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-cat-card">
+      <span class="hero-cat">🌈🐱</span>
+      <div class="hero-cat-name">Волшебный кот</div>
+      <div class="hero-cat-desc">Хранитель всех сладостей</div>
+      <div class="floating-badge fb1">
+        <div class="fb-icon">🎂</div>
+        <div>
+          <div class="fb-top">−30% в ДР</div>
+          <div class="fb-bot">Скидка именинникам</div>
+        </div>
+      </div>
+      <div class="floating-badge fb2">
+        <div class="fb-icon">🍬</div>
+        <div>
+          <div class="fb-top">3+1 по выходным</div>
+          <div class="fb-bot">Бонусная система</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  <div class="ps-item"><span>🎂</span><span>−30% в день рождения</span></div>
+  <div class="ps-item"><span>🍬</span><span>3 купи + 1 в подарок по выходным</span></div>
+  <div class="ps-item"><span>🌈</span><span>10+ видов сладостей</span></div>
+  <div class="ps-item"><span>🎁</span><span>Подарочные наборы</span></div>
+</div>
+
+<!-- CATALOG -->
+<section class="catalog-section" id="catalog">
+  <div class="section-inner">
+    <div class="section-tag">Каталог</div>
+    <h2 class="section-title">Все самое <span class="pop">сладкое</span> 🍬</h2>
+    <p class="section-desc">10 видов сладостей - каждая особенная. Свежее, вкусное, красивое.</p>
+    <div class="catalog-grid">
+
+      <div class="candy-card">
+        <div class="candy-top-badge">⭐ Топ-1</div>
+        <div class="candy-img bg1"><img src="media/lollipop.png" alt="Радужный леденец"></div>
+        <div class="candy-body">
+          <div class="candy-name">Радужный леденец</div>
+          <div class="candy-desc">Большой спиральный леденец всех цветов радуги. Клубника, лимон, малина — в одном.</div>
+          <div class="candy-footer">
+            <div class="candy-price">4 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-top-badge">⭐ Топ-2</div>
+        <div class="candy-img bg4"><img src="media/конфета.png" alt="Шоколадные сердечки"></div>
+        <div class="candy-body">
+          <div class="candy-name">Шоколадные сердечки</div>
+          <div class="candy-desc">Молочный шоколад в форме сердечек. Внутри - нежная карамельная начинка.</div>
+          <div class="candy-footer">
+            <div class="candy-price">6 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-top-badge">⭐ Топ-3</div>
+        <div class="candy-img bg2"><img class="pixel-art" src="media/pixil-frame-0 (5) 1234.png" alt="Мармеладные мишки"></div>
+        <div class="candy-body">
+          <div class="candy-name">Мармеладные мишки</div>
+          <div class="candy-desc">Классические разноцветные мармеладные мишки - мягкие, фруктовые, обожаемые.</div>
+          <div class="candy-footer">
+            <div class="candy-price">5 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg5"><img src="media/конфета.png" alt="Конфеты Кошачий хвост"></div>
+        <div class="candy-body">
+          <div class="candy-name">Конфеты «Кошачий хвост»</div>
+          <div class="candy-desc">Длинные тянучки с клубничным и ванильным вкусом. Фирменная сладость магазина.</div>
+          <div class="candy-footer">
+            <div class="candy-price">3 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg3"><img src="media/мороженое.png" alt="Сливочное мороженое"></div>
+        <div class="candy-body">
+          <div class="candy-name">Сливочное мороженое</div>
+          <div class="candy-desc">Воздушное ванильное мороженое, покрытое темным шоколадом. Нежно и вкусно.</div>
+          <div class="candy-footer">
+            <div class="candy-price">5 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg1"><img src="media/радуга.png" alt="Радужная пастила"></div>
+        <div class="candy-body">
+          <div class="candy-name">Радужная пастила</div>
+          <div class="candy-desc">Слоеная фруктовая пастила семи цветов. Яркая, легкая, натуральная.</div>
+          <div class="candy-footer">
+            <div class="candy-price">4 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg2"><img class="pixel-art" src="media/trcvhb.png" alt="Карамель Котик"></div>
+        <div class="candy-body">
+          <div class="candy-name">Карамель «Котик»</div>
+          <div class="candy-desc">Мягкая сливочная карамель в форме мордочки кошки. Упакована в фольгу.</div>
+          <div class="candy-footer">
+            <div class="candy-price">2 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg4"><img class="pixel-art" src="media/pixil-frame-0 (5) 788900.png" alt="Печенье с посыпкой"></div>
+        <div class="candy-body">
+          <div class="candy-name">Печенье с посыпкой</div>
+          <div class="candy-desc">Хрустящее сахарное печенье с яркой цветной посыпкой. Красиво и вкусно.</div>
+          <div class="candy-footer">
+            <div class="candy-price">3 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg5"><img src="media/мороженое.png" alt="Мини-кексы"></div>
+        <div class="candy-body">
+          <div class="candy-name">Клубничное мороженое</div>
+          <div class="candy-desc">Маленькое мороженое с клубничным вкусом. Каждый - как маленький праздник.</div>
+          <div class="candy-footer">
+            <div class="candy-price">7 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="candy-card">
+        <div class="candy-img bg3"><img class="pixel-art" src="media/pixil-frame-0 (5).png" alt="Жевательная резинка Пузырь"></div>
+        <div class="candy-body">
+          <div class="candy-name">Жевательная резинка «Пузырь»</div>
+          <div class="candy-desc">Большие жвачки с фруктовым взрывом вкуса. Дуй пузыри и улыбайся!</div>
+          <div class="candy-footer">
+            <div class="candy-price">2 <span>₾</span></div>
+            <button class="candy-btn">В корзину</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GIFT SETS -->
+<section class="gifts-section" id="gifts">
+  <div class="section-inner">
+    <div class="section-tag">Подарочные наборы</div>
+    <h2 class="section-title">Идеальный <span class="pop">подарок</span> 🎁</h2>
+    <p class="section-desc">Красивые наборы сладостей на любой повод - день рождения, праздник или просто так.</p>
+    <div class="gifts-grid">
+      <div class="gift-card">
+        <div class="gift-icon">🌈</div>
+        <div>
+          <div class="gift-name">Набор «Радуга»</div>
+          <div class="gift-desc">7 сладостей - каждая своего цвета. Радужные леденцы, мармелад, пастила, карамель. Упакованы в прозрачную коробку с бантом.</div>
+          <div class="gift-price">25 <span>₾</span></div>
+        </div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🐱</div>
+        <div>
+          <div class="gift-name">Набор «Волшебный кот»</div>
+          <div class="gift-desc">Фирменный набор магазина: карамель «котик», шоколадные сердечки, мармелад и сюрприз от котиков. В коробке с котом.</div>
+          <div class="gift-price">30 <span>₾</span></div>
+        </div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">🎂</div>
+        <div>
+          <div class="gift-name">Набор «С днем рождения»</div>
+          <div class="gift-desc">Специальный набор для именинника: 10 сладостей + поздравительная открытка + мини-кекс в подарок. Со скидкой 30%!</div>
+          <div class="gift-price">35 <span>₾</span></div>
+        </div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-icon">💝</div>
+        <div>
+          <div class="gift-name">Набор «Мини» для друга</div>
+          <div class="gift-desc">Небольшой милый набор из 4 сладостей в красивом мешочке. Отличный подарок однокласснику или подружке.</div>
+          <div class="gift-price">12 <span>₾</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOS -->
+<section class="promos-section" id="promos">
+  <div class="section-inner">
+    <div class="section-tag" style="color:#5eead4;">Акции</div>
+    <h2 class="section-title" style="color:white;">Больше сладкого - <span style="color:var(--yellow);">выгоднее!</span> 🎉</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.55);">У нас всегда есть повод получить больше за меньше.</p>
+    <div class="promos-grid">
+      <div class="promo-card">
+        <span class="promo-icon">🎂</span>
+        <div class="promo-title">День рождения</div>
+        <div class="promo-desc">В твой особенный день - скидка на все товары магазина. Просто скажи нам, что сегодня твой праздник!</div>
+        <span class="promo-highlight">−30% в день рождения</span>
+      </div>
+      <div class="promo-card">
+        <span class="promo-icon">🍬</span>
+        <div class="promo-title">Бонусные выходные</div>
+        <div class="promo-desc">Каждую субботу и воскресенье: купи 3 любые сладости - четвертую получи в подарок! Выбирай что угодно.</div>
+        <span class="promo-highlight">3 + 1 бесплатно · Сб и Вс</span>
+      </div>
+      <div class="promo-card">
+        <span class="promo-icon">🎁</span>
+        <div class="promo-title">Подарочный набор</div>
+        <div class="promo-desc">При покупке любого подарочного набора - красивая упаковка и открытка в подарок. Делай подарки легко!</div>
+        <span class="promo-highlight">Упаковка бесплатно</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-cat-big">
+          <img src="media/vera.png" alt="Вера">
+          <p>Вера - создательница магазина</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag">О нас</div>
+        <h2 class="section-title">Почему <span class="pop">«Волшебные Коты»?</span></h2>
+        <div class="about-story">
+          <p>Меня зовут Вера, и я обожаю две вещи: сладости и все красивое. Однажды я решила объединить эти две любви - и так появились «Волшебные Коты».</p>
+          <div class="about-quote">
+            <p>«Каждая сладость должна быть не просто вкусной, но и красивой - как маленькое волшебство».</p>
+          </div>
+          <p>Кот в нашем логотипе - радужный, с сердечками. Потому что мы верим: сладкое делает жизнь ярче, а коты делают ее уютнее. Вместе - это магия.</p>
+        </div>
+        <div class="team-cards">
+          <div class="team-card">
+            <div>
+              <div class="team-name">Вера</div>
+              <div class="team-role">Дизайн, продажи и ассортимент</div>
+              <div class="team-desc">Выбирает красивые сладости, создает упаковки и витрины, общается с покупателями и ведет соцсети магазина.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts-section" id="contacts">
+  <div class="section-inner">
+    <div class="contacts-inner">
+      <div class="contact-card">
+        <h3>Найди нас 📍</h3>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-lbl">Адрес</div><div class="contact-val">Батуми, Пиросмани 18а</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-lbl">Телефон</div><div class="contact-val">+7 (999) 111-11-11</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📱</div>
+          <div><div class="contact-lbl">Instagram</div><div class="contact-val">@volshebnye_koty</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-lbl">Email</div><div class="contact-val">magazin@volshebnye-koty.ru</div></div>
+        </div>
+      </div>
+      <div class="hours-card">
+        <h3>Часы работы 🕐</h3>
+        <div class="hours-row"><span class="hours-day">Пн — Пт</span><span class="hours-time">10:00 — 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Суббота</span><span class="hours-special">10:00 — 20:00 🍬 3+1</span></div>
+        <div class="hours-row"><span class="hours-day">Воскресенье</span><span class="hours-special">11:00 — 19:00 🍬 3+1</span></div>
+        <div style="margin-top: 24px; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; text-align: center;">
+          <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 6px;">Приходи в свой День Рождения 🎂</div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--yellow);">Скидка −30% на все!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">🌈🐱 Волшебные <span>Коты</span></div>
+    <p style="margin-top:6px;">Магазин сладостей · Батуми · 2026</p>
+  </div>
+  <div style="text-align:right;">
+    <p>Вера</p>
+    <p style="margin-top:4px;">Школьный IT-проект · 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
